@@ -389,6 +389,8 @@
       <button class="filter" data-filter="talking">Talking Head</button>
       <button class="filter" data-filter="creator">Creator Reels</button>
       <button class="filter" data-filter="documentary">Documentary</button>
+      <button class="filter" data-filter="medical">Medical Edit</button>
+      <button class="filter" data-filter="finance">Finance Edit</button>
     </div>
 
     <div class="grid" id="videoGrid"></div>
@@ -432,7 +434,9 @@
     { id: 'qd9t_I7Oj_Q', title: 'Hindi Creator Reel', cat: 'creator', desc: 'Creator-style short-form edit in Hindi.' },
     { id: 'lFAZ2ND4n7Q', title: 'Talking Head Edit 03', cat: 'talking', desc: 'Talking-head short-form video edit.' },
     { id: 'zKHpyHUfJ6c', title: 'Talking Head Edit 04', cat: 'talking', desc: 'Talking-head short-form video edit.' },
-    { id: '_CShc62pEaA', title: 'Documentary Style Edit 01', cat: 'documentary', desc: 'Documentary-style storytelling edit.' }
+    { id: '_CShc62pEaA', title: 'Documentary Style Edit 01', cat: 'documentary', desc: 'Documentary-style storytelling edit.' },
+    { id: 'xvV1AUfefxw', title: 'Medical Edit', cat: 'medical', desc: 'Medical short-form edit.' },
+    { id: 'dFFpulGM2BU', title: 'Finance Edit', cat: 'finance', desc: 'Finance short-form edit.' }
   ];
 
   const videos = defaultVideos;
@@ -447,7 +451,7 @@
         vidId = urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop();
       }
       
-      const catName = v.cat === 'talking' ? 'Talking head' : v.cat === 'creator' ? 'Creator reels' : 'Documentary';
+      const catName = v.cat === 'talking' ? 'Talking head' : v.cat === 'creator' ? 'Creator reels' : v.cat === 'medical' ? 'Medical Edit' : v.cat === 'finance' ? 'Finance Edit' : 'Documentary';
       
       const html = `
         <article class="card" data-category="${v.cat}">
